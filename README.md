@@ -55,8 +55,17 @@ In VS Code, quit and reopen the editor once so the Python debugger is allowed to
 
 ## Usage
 
-Self exlpaining, if thw window launches ;)
-### Via Flatpak
+Launch `fluxv2` and move the slider. It applies about 350 ms after you stop dragging. **Neutral (6500K)** is the identity ramp. **Turn Off** restores the screen from before Flux. Close hides the window when a tray icon is up; **Quit** is there when the tray is not.
+
+## Building
+
+```bash
+./build.sh
+```
+
+`build.sh` builds the `.deb`, the Arch package when `makepkg` is available, and the Flatpak bundle when Flatpak is available.
+
+Flatpak by itself:
 
 ```bash
 ./build_flatpak.sh
@@ -70,15 +79,7 @@ flatpak run --filesystem="$(pwd)" --share=network org.flatpak.Builder \
   --user --install --force-clean flatpak-build flatpak/io.github.Bistor1.FluxV2.yml
 ```
 
-## Building
-
-```bash
-./build.sh
-```
-
-`build.sh` builds the `.deb`, the Arch package when `makepkg` is available, and the Flatpak bundle when Flatpak is available.
-
-The Rust rewrite is in `rust/`. It is a separate binary (`fluxv2-rs`) and does not replace the installed package. See `rust/README.md`.
+The Rust rewrite is in `rust/` (`fluxv2-rs` 2.0.20). The `.deb`, Arch package, and Flatpak are still the Python app at 2.0.19. The Fedora RPM installs the Rust binary as `fluxv2`. See `rust/README.md`.
 
 ```bash
 ./build_deb.sh

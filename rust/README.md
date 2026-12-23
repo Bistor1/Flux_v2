@@ -18,6 +18,6 @@ The slider does not start a thread per tick. One worker owns the display connect
 
 GNOME Wayland is still unsupported. There is no protocol to drive, and this build does not fall back to XWayland gamma or Night Light.
 
-The window is the control. A StatusNotifier icon is not wired up yet; close quits and restores.
+The window is the control. There is no tray icon; close quits and restores.
 
 On an RPM, deb, or Flatpak install, startup checks GitHub for a newer release. Install is offered only when the asset digest matches. A copy in `target/` does not check. Set `FLUXV2_NO_UPDATE=1` to skip it. The Fedora asset name is `fluxv2-<version>-1.fc43.x86_64.rpm`.

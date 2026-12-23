@@ -5,7 +5,6 @@ mod instance;
 mod kde;
 mod paths;
 mod state;
-mod tray;
 mod ui;
 mod update;
 mod wayland;
@@ -73,8 +72,6 @@ fn main() {
     let _ = signal_hook::flag::register(signal_hook::consts::SIGHUP, Arc::clone(&quit));
 
     let worker = backend::Worker::start();
-    let tray_tx = worker.sender();
-    tray::spawn(tray_tx);
 
     let (show_tx, show_rx) = mpsc::channel::<()>();
     let mut app = FluxApp::new(worker);
@@ -98,7 +95,6 @@ fn main() {
         }
         app.paint(ctx);
     });
-    app_shutdown();
 }
 
 fn arg_value(flag: &str) -> Option<String> {
@@ -114,19 +110,28 @@ fn arg_value(flag: &str) -> Option<String> {
     None
 }
 
-fn with_session<T>(body: impl FnOnce(wayland::WaylandSession) -> Result<T, String>) -> Result<T, String> {
-    if std::env::var_os("WAYLAND_DISPLAY").is_some() {
-        return body(wayland::WaylandSession::open()?);
-    }
-    Err("no Wayland display".into())
-}
-
 fn apply_once(temp: i32) -> Result<String, String> {
-    with_session(|mut session| session.apply(temp))
+    if std::env::var_os("WAYLAND_DISPLAY").is_some() {
+        let mut session = wayland::WaylandSession::open()?;
+        return session.apply(temp);
+    }
+    if std::env::var_os("DISPLAY").is_some() {
+        let mut session = x11::X11Session::open()?;
+        return session.apply(temp);
+    }
+    Err("no display".into())
 }
 
 fn restore_once() -> Result<String, String> {
-    with_session(|mut session| session.restore())
+    if std::env::var_os("WAYLAND_DISPLAY").is_some() {
+        let mut session = wayland::WaylandSession::open()?;
+        return session.restore();
+    }
+    if std::env::var_os("DISPLAY").is_some() {
+        let mut session = x11::X11Session::open()?;
+        return session.restore();
+    }
+    Err("no display".into())
 }
 
 fn probe() -> Result<String, String> {
@@ -140,5 +145,3 @@ fn probe() -> Result<String, String> {
     }
     Err("no display".into())
 }
-
-fn app_shutdown() {}

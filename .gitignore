@@ -11,4 +11,5 @@ packaging/fedora/fluxv2-rs
 flatpak-build/
 flatpak-repo/
 .venv/
+.pytest_cache/
 *.log

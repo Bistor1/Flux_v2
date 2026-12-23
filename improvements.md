@@ -1,10 +1,8 @@
 # Improvements
 
-Implemented in the working tree. The notes below are the review that drove the changes; the code and tests are the fix.
+Done. This is the review that drove the 2.0.18 fixes. The code and tests are the result. Line numbers below are from that review, not the current files.
 
-Reviewed the tree as of 2.0.18 (`main.py`, `fluxv2/`, the deb launcher, the Flatpak manifest, and `tests/`). Ranked by what actually fails for a user, not by style. Line numbers are the current sources.
-
-## Fix these
+## Fixed
 
 ### 1. A second launch undoes the tint — `main.py` 25–29, `fluxv2/backend.py` 26–39, `fluxv2/display.py` 864–891
 
@@ -51,7 +49,7 @@ This does not bite a Wayland session today, because `tray_usable()` is already f
 
 **Change:** on the tray-failed path, pack the same Quit button `_quit()` would have packed, and rewrite the hint. Or always show Quit. Add a regression test: menu-capable tray, `handle.error` set, close does not leave the window without a quit callback.
 
-## Worth doing
+## Also fixed
 
 ### 6. KDE Wayland never gets a tray — `fluxv2/tray.py` 43–66, `requirements.txt`, `flatpak/io.github.Bistor1.FluxV2.yml`
 

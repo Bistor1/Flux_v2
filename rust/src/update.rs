@@ -196,7 +196,6 @@ fn download(url: &str, dest: &Path) -> Result<(), String> {
 }
 
 fn sha256_file(path: &Path) -> Result<String, String> {
-    use std::io::Read;
     let mut file = File::open(path).map_err(|err| err.to_string())?;
     let mut hasher = Sha256::new();
     let mut buf = [0_u8; 64 * 1024];

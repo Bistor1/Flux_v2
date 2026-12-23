@@ -165,13 +165,3 @@ impl FluxApp {
         self.applied = report.applied;
     }
 }
-
-impl eframe::App for FluxApp {
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        self.paint(ctx);
-    }
-
-    fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
-        self.worker.shutdown();
-    }
-}

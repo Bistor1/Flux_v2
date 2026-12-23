@@ -22,8 +22,6 @@ CARD_BG = "#1a1a1a"
 # Warm orange-to-amber accent. The cool blue is the other end of the label.
 ACCENT = "#f59e0b"
 ACCENT_HOVER = "#fbbf24"
-COOL = "#3b82f6"
-COOL_HOVER = "#60a5fa"
 TEXT_SECONDARY = "#888888"
 SUCCESS = "#22c55e"
 WARNING = "#f59e0b"

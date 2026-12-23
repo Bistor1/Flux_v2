@@ -58,10 +58,6 @@ impl Worker {
         self.rx.try_recv().ok()
     }
 
-    pub fn sender(&self) -> Sender<Command> {
-        self.tx.clone()
-    }
-
     pub fn shutdown(&mut self) {
         let _ = self.tx.send(Command::Shutdown);
         if let Some(thread) = self.thread.take() {

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build the .deb and the Flatpak bundle.
+# Build the .deb, the Arch package when makepkg is available, and the Flatpak bundle.
 set -euo pipefail
 cd "$(dirname "$0")"
 
